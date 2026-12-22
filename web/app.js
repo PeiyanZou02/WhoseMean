@@ -142,13 +142,13 @@ const thumb = i => { const d = el('div', { className: 'th' }); d.style.backgroun
 function point(i) {
   const p = $('#point'); p.className = i == null ? 'none' : '';
   if (i == null) { p.textContent = S.tab === 'diffusion' ? 'Point at the picture to see whose it is.' : 'Point at a work to see what it is.'; return; }
-  const v = share(); p.replaceChildren(thumb(i), el('div', {}, el('div', { className: 'name', textContent: W[i].title }), el('div', { textContent: v && !S.out.has(i) ? `${W[i].artist.slice(0, 26)}, ${pct(v[i])}` : W[i].artist })));
+  const v = share(); p.replaceChildren(thumb(i), el('div', {}, el('div', { className: 'name', textContent: W[i].title }), el('div', { className: 'by' }, el('span', { textContent: W[i].artist }), el('b', { textContent: v && !S.out.has(i) ? pct(v[i]) : '' }))));
 }
 
 /* ---------- detail ---------- */
 let from;
 function open(d) {
-  from = document.activeElement; S.sel = d; const box = $('#detail'); $('#listview').hidden = true; box.hidden = false;
+  from = document.activeElement; S.sel = d; const box = $('#detail'); const before = document.activeElement; if (before instanceof HTMLElement) before.blur(); $('#listview').hidden = true; box.hidden = false;
   const back = el('button', { textContent: 'Back', title: 'Back (Esc)', onclick: close }), acts = el('div', { className: 'acts' }, back);
   if (d.i != null) {
     const w = W[d.i], out = S.out.has(d.i);
@@ -285,7 +285,12 @@ $('#sdgroup').onchange = e => { S.sd.group = e.target.value; drawSD(); };
 $('#play').onclick = replay;
 $('#step').oninput = e => { clearInterval(timer); S.playing = false; $('#play').textContent = 'Play'; S.step = Math.min(+e.target.value, S.frames.length - 1); showStep(true); };
 const pieceText = () => { const v = +$('#piece').value, t = v < 40 ? 'Dust' : v < 72 ? 'Small' : v < 91 ? 'Medium' : 'Whole works'; $('#pieceout').textContent = t; $('#piece').setAttribute('aria-valuetext', t); };
-$('#piece').oninput = () => { pieceText(); generate(false); };
+// While the slider moves, finish the picture being made, then make the latest one, so the picture follows the hand
+let busy = false, again = false;
+$('#piece').oninput = async () => {
+  pieceText(); if (busy) { again = true; return; }
+  busy = true; try { do { again = false; await generate(false); } while (again); } finally { busy = false; }
+};
 const newNoise = () => { if (S.tab !== 'diffusion') return; S.seed = Math.floor(Math.random() * 1e9); S.noise = null; S.prev = S.frames[STEPS - 1] ?? null; $('#before').disabled = !S.prev; refresh(); };
 $('#noise').onclick = newNoise;
 const borders = () => { S.borders = !S.borders; $('#owners').setAttribute('aria-pressed', S.borders); drawMask(); }; $('#owners').onclick = borders;

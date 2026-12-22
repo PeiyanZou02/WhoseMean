@@ -23,7 +23,7 @@
 <main>
   <section id="works" aria-label="Collection">
     <div class="row">
-      <input id="q" type="search" placeholder="Search titles, artists, descriptions" aria-label="Search the collection" autocomplete="off" spellcheck="false">
+      <input id="q" type="search" placeholder="Search the collection" aria-label="Search the collection" autocomplete="off" spellcheck="false">
       <div class="seg" role="radiogroup" aria-label="Arrange by" id="order">
         <button role="radio" data-v="kind">Medium</button><button role="radio" data-v="donor">Donor</button><button role="radio" data-v="date">Date</button><button role="radio" data-v="space">Space</button>
       </div>
@@ -77,7 +77,7 @@
   <h2 id="ht">How it works</h2>
   <p>The title comes from Hito Steyerl's essay Mean Images (2023), which asks of a generated portrait: what mean, and whose? This studio makes a mean image of 1,000 works from the National Gallery of Art in three ways.</p>
   <h3>Average</h3><p>The arithmetic mean of the pixels, as in Francis Galton's composite photographs of the 1880s. Every work weighs the same.</p>
-  <h3>Open diffusion</h3><p>Image generators start from noise and remove it step by step. For a fixed collection the best way to remove noise has an exact formula: a weighted average of the works. No network is trained. The weights are known for every pixel, so every part of the picture can be traced to its source. At the first step all works weigh nearly the same. As the noise falls, each area settles on a few of them.</p><p>Piece size sets how large an area is compared at once. Small pieces mix hundreds of works. Large pieces end in a copy of one.</p>
+  <h3>Open diffusion</h3><p>Image generators start from noise and remove it step by step. For a fixed collection the best way to remove noise has an exact formula: a weighted average of the works. No network is trained. The weights are known for every pixel, so every part of the picture can be traced to its source. Early steps compare the whole picture, so a few works lead. Later steps compare small areas, so more works take part. The curve above the noise slider shows how many works hold half of the picture at each step.</p><p>Piece size sets how large an area is compared at once. Small pieces mix hundreds of works. Large pieces end in a copy of one.</p>
   <h3>Stable Diffusion</h3><p>Version 1.5, trained on images from the web. It draws the average of the museum's descriptions, or what it sees in the average picture. It keeps no record of which training images it drew on.</p>
   <h3>Keys</h3><p class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> method <kbd>Space</kbd> play <kbd>N</kbd> new noise <kbd>B</kbd> borders <kbd>X</kbd> hold for before <kbd>Ctrl F</kbd> search <kbd>Del</kbd> leave out <kbd>Ctrl Z</kbd> undo <kbd>Ctrl S</kbd> export <kbd>Esc</kbd> back</p>
   <h3>Sources</h3><p>Kamb and Ganguli, An analytic theory of creativity in convolutional diffusion models (2025). Lukoianov et al., Locality in image diffusion models emerges from data statistics (2025). Images and data: National Gallery of Art, open access. Each work is cropped to a square.</p>

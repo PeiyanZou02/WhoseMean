@@ -49,7 +49,7 @@ input[type=range]{appearance:none;height:24px;background:none;width:100%}
 input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--edge)}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-6px;border-radius:50%;background:#fff}
 output{color:var(--dim)}
-.slide{flex:1;display:grid;grid-template-columns:auto 1fr 74px;gap:10px;align-items:center}
+.slide{flex:1;display:grid;grid-template-columns:auto 1fr 80px;gap:10px;align-items:center}
 .pick{display:flex;gap:8px;align-items:center}
 select{height:34px;padding:0 8px;border:1px solid var(--edge);border-radius:6px;background:var(--card)}
 #stage .row{flex-wrap:wrap}
@@ -87,3 +87,5 @@ dialog p{color:#c4c4c4;margin:6px 0}dialog h3{font-size:14px;font-weight:500;mar
 kbd{font:inherit;color:var(--fg);border:1px solid var(--edge);border-radius:4px;padding:0 5px;margin:0 2px 0 8px;line-height:2}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #sdnote{color:var(--dim)}
+.by{display:flex;gap:8px}.by span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.by b{font-weight:400;color:var(--fg)}#point>div{min-width:0}
+.slide output{white-space:nowrap}

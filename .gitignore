@@ -16,3 +16,4 @@ Thumbs.db
 # Licensed font files stay local
 web/fonts/*.otf
 PROGRESS.md
+/case-study/

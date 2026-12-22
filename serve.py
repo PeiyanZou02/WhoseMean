@@ -74,4 +74,5 @@ if __name__ == "__main__":
     if not args.no_sd:
         threading.Thread(target=load_sd, daemon=True).start()
     print(f"Whose Mean?  http://localhost:{args.port}", flush=True)
+    ThreadingHTTPServer.request_queue_size = 128  # the page opens many files at once; the default of 5 refuses some
     ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
