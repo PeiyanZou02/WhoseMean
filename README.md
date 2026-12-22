@@ -6,6 +6,27 @@ Whose Mean? is an interactive machine-learning artwork that turns 1,000 open-acc
 
 Following Hito Steyerl, the project treats the mean image as a statistical likeness that carries the values and omissions of its source data. Daston's account of Harvard's Glass Flowers asks whether a model reproduces an individual object or constructs a generalized type from many examples. Following Turkle, the project also questions the apparent completeness of simulation: every generated mean is shaped by what the dataset includes and excludes.
 
+## Desktop studio (second version)
+
+Double-click `OPEN_WHOSE_MEAN.cmd`. The studio opens in its own window and makes the mean image in three ways:
+
+- **Average**: the arithmetic mean of the pixels.
+- **Open diffusion**: diffusion with the exact, closed-form denoiser of the collection. Nothing is trained. The weight of every work is known at every pixel, so each part of the picture can be traced to its source. It runs on the graphics card through WebGPU.
+- **Stable Diffusion**: version 1.5 draws the average of the museum's descriptions, or what it sees in the average picture.
+
+Works can be searched, left out and put back by work, artist, donor or medium. The picture and a CSV of the shares can be exported.
+
+| Path | Contents |
+|---|---|
+| `web/` | Interface, WebGPU engine and image data |
+| `serve.py` | Local server, live Stable Diffusion when `torch` and `diffusers` are installed |
+| `tools/build_data.py` | Rebuilds `web/data` from the collected NGA sample |
+| `tools/sd_means.py` | Rebuilds the stored Stable Diffusion pictures |
+
+Method: Kamb and Ganguli, [An analytic theory of creativity in convolutional diffusion models](https://arxiv.org/abs/2412.20292); Lukoianov et al., [Locality in Image Diffusion Models Emerges from Data Statistics](https://arxiv.org/abs/2509.09672).
+
+The pix2pix version described below is unchanged.
+
 ## Features
 
 - Standalone English-language Python interface built with Tkinter

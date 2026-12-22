@@ -5,10 +5,14 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .env
-data/
-outputs/
+/data/
+/outputs/
 tmp/
 *.pt
 *.pth
 .DS_Store
 Thumbs.db
+
+# Licensed font files stay local
+web/fonts/*.otf
+PROGRESS.md

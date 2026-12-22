@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose Mean?</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23000'/><rect x='3' y='3' width='10' height='10' fill='%23bbb'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Whose Mean?</h1>
+  <div class="seg" role="tablist" aria-label="Method" id="tabs">
+    <button role="tab" id="tab-average" aria-controls="stage" data-tab="average">Average</button>
+    <button role="tab" id="tab-diffusion" aria-controls="stage" data-tab="diffusion">Open diffusion</button>
+    <button role="tab" id="tab-sd" aria-controls="stage" data-tab="sd">Stable Diffusion</button>
+  </div>
+  <div class="tools">
+    <button id="undo" disabled title="Undo (Ctrl+Z)">Undo</button>
+    <button id="export" title="Export (Ctrl+S)">Export</button>
+    <button id="about" title="How it works (F1)">How it works</button>
+  </div>
+</header>
+<main>
+  <section id="works" aria-label="Collection">
+    <div class="row">
+      <input id="q" type="search" placeholder="Search titles, artists, descriptions" aria-label="Search the collection" autocomplete="off" spellcheck="false">
+      <div class="seg" role="radiogroup" aria-label="Arrange by" id="order">
+        <button role="radio" data-v="kind">Medium</button><button role="radio" data-v="donor">Donor</button><button role="radio" data-v="date">Date</button><button role="radio" data-v="space">Space</button>
+      </div>
+    </div>
+    <div id="found" hidden><span></span><button data-act="keep">Keep only these</button><button data-act="drop">Leave these out</button></div>
+    <div id="fieldbox"><canvas id="field" tabindex="0" role="img" aria-label="All works. Arrow keys move, Enter opens, Delete leaves a work out."></canvas></div>
+  </section>
+  <div id="split" role="separator" aria-orientation="vertical" aria-label="Resize the collection" tabindex="0" aria-valuemin="25" aria-valuemax="55" aria-valuenow="35"></div>
+  <section id="stage" role="tabpanel" aria-label="Mean image">
+    <div id="frame"><canvas id="pic" width="256" height="256"></canvas><canvas id="mask" width="256" height="256" tabindex="0" role="img" aria-label="Mean image. Arrow keys move the pointer, Enter opens the work under it."></canvas><p id="wait" role="status">Loading 1,000 works</p></div>
+    <div id="panel">
+      <div class="for" data-for="diffusion">
+        <div class="time">
+          <button id="play" class="main" title="Play (Space)">Play</button>
+          <div class="track"><svg id="curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg><input id="step" type="range" min="0" max="39" value="39" aria-label="Noise level"></div>
+          <output id="stepout"></output>
+        </div>
+        <div class="row">
+          <label class="slide"><span>Piece size</span><input id="piece" type="range" min="0" max="100" value="84"><output id="pieceout"></output></label>
+          <button id="noise" title="New noise (N)">New noise</button>
+          <button id="owners" aria-pressed="false" title="Show borders (B)">Borders</button>
+          <button id="before" aria-pressed="false" disabled title="Before the last change (Hold X)">Before</button>
+        </div>
+      </div>
+      <div class="for" data-for="average"><p>Every work added together, then divided by how many there are. Each has the same weight, so nothing in particular is left.</p></div>
+      <div class="for" data-for="sd">
+        <div class="row">
+          <label class="pick"><span>Works</span><select id="sdgroup"><option value="all">All works</option><option value="print">Prints</option><option value="drawing">Drawings</option><option value="painting">Paintings</option><option value="photograph">Photographs</option><option value="rosenwald">Rosenwald gifts</option><option value="without-rosenwald">Without Rosenwald</option><option value="mine" hidden>Your selection</option></select></label>
+          <div class="seg" role="radiogroup" aria-label="What the model is given" id="sdfrom"><button role="radio" data-v="text">Averaged descriptions</button><button role="radio" data-v="picture">Average picture</button></div>
+          <div class="seg" role="radiogroup" aria-label="Attempt" id="sdseed"><button role="radio" data-v="0">1</button><button role="radio" data-v="1">2</button><button role="radio" data-v="2">3</button><button role="radio" data-v="3">4</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <aside aria-label="Whose">
+    <div id="point"></div>
+    <div id="listview">
+      <p id="answer"></p>
+      <p id="sdnote" hidden></p>
+      <div class="seg" role="radiogroup" aria-label="Count by" id="group"><button role="radio" data-v="work">Work</button><button role="radio" data-v="artist">Artist</button><button role="radio" data-v="donor">Donor</button><button role="radio" data-v="kind">Medium</button></div>
+      <p class="key">Bar: share of picture. Tick: share of collection.</p>
+      <div id="list" tabindex="0" role="group" aria-label="Shares"></div>
+    </div>
+    <div id="detail" hidden></div>
+  </aside>
+</main>
+<footer class="status"><span id="count"></span><button id="reset" hidden>Put all back</button><span id="info"></span></footer>
+<svg id="link" aria-hidden="true"><line/><circle r="3"/></svg>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<dialog id="help" aria-labelledby="ht">
+  <h2 id="ht">How it works</h2>
+  <p>The title comes from Hito Steyerl's essay Mean Images (2023), which asks of a generated portrait: what mean, and whose? This studio makes a mean image of 1,000 works from the National Gallery of Art in three ways.</p>
+  <h3>Average</h3><p>The arithmetic mean of the pixels, as in Francis Galton's composite photographs of the 1880s. Every work weighs the same.</p>
+  <h3>Open diffusion</h3><p>Image generators start from noise and remove it step by step. For a fixed collection the best way to remove noise has an exact formula: a weighted average of the works. No network is trained. The weights are known for every pixel, so every part of the picture can be traced to its source. At the first step all works weigh nearly the same. As the noise falls, each area settles on a few of them.</p><p>Piece size sets how large an area is compared at once. Small pieces mix hundreds of works. Large pieces end in a copy of one.</p>
+  <h3>Stable Diffusion</h3><p>Version 1.5, trained on images from the web. It draws the average of the museum's descriptions, or what it sees in the average picture. It keeps no record of which training images it drew on.</p>
+  <h3>Keys</h3><p class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> method <kbd>Space</kbd> play <kbd>N</kbd> new noise <kbd>B</kbd> borders <kbd>X</kbd> hold for before <kbd>Ctrl F</kbd> search <kbd>Del</kbd> leave out <kbd>Ctrl Z</kbd> undo <kbd>Ctrl S</kbd> export <kbd>Esc</kbd> back</p>
+  <h3>Sources</h3><p>Kamb and Ganguli, An analytic theory of creativity in convolutional diffusion models (2025). Lukoianov et al., Locality in image diffusion models emerges from data statistics (2025). Images and data: National Gallery of Art, open access. Each work is cropped to a square.</p>
+  <form method="dialog"><button class="main">Close</button></form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>
